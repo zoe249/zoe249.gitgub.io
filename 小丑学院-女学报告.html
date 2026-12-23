@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小丑学院 · 「女」字学报告</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0a0a0e;--panel:#14141c;--line:#23232f;--ink:#f2f2f7;--dim:#8a8a99;
+      --pink:#ff5c8a;--cyan:#5ce1e6;--gold:#ffd166;--violet:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",
+     "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 40% at 15% -5%,rgba(255,92,138,.16),transparent 70%),
+             radial-gradient(50% 40% at 88% 8%,rgba(92,225,230,.10),transparent 70%)}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 22px 90px}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0}
+.kicker{color:var(--pink);letter-spacing:.32em;font-size:12px;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(38px,8.6vw,86px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+h1 em{font-style:normal;color:var(--pink);
+  background:linear-gradient(100deg,var(--pink),var(--violet) 55%,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{margin-top:22px;color:var(--dim);font-size:15px;max-width:42ch}
+.hero .sub b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.stat{background:rgba(20,20,28,.72);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+.stat b{display:block;font-size:clamp(26px,5.4vw,44px);line-height:1.1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.stat:nth-child(1) b{color:var(--pink)}
+.stat:nth-child(2) b{color:var(--cyan)}
+.stat:nth-child(3) b{color:var(--gold)}
+.stat span{display:block;margin-top:6px;color:var(--dim);font-size:12px;letter-spacing:.08em}
+.scroll{margin-top:52px;color:var(--dim);font-size:12px;letter-spacing:.22em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
+
+/* section */
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-head .no{font-size:12px;letter-spacing:.2em;color:var(--pink);font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:clamp(24px,4.4vw,36px);letter-spacing:-.02em;line-height:1.2;font-weight:700}
+.note{color:var(--dim);font-size:13px;margin-bottom:30px;max-width:56ch}
+
+/* medals + hover + sparks */
+.rank > .row:nth-child(1) .who::before{content:"🥇 "}
+.rank > .row:nth-child(2) .who::before{content:"🥈 "}
+.rank > .row:nth-child(3) .who::before{content:"🥉 "}
+.lick > .lick-row:nth-child(1) .who::before{content:"🥇 "}
+.lick > .lick-row:nth-child(2) .who::before{content:"🥈 "}
+.lick > .lick-row:nth-child(3) .who::before{content:"🥉 "}
+.row,.lick-row{cursor:pointer}
+.row:hover .who,.lick-row:hover .who{color:var(--gold)}
+.row:hover .fill,.lick-row:hover .f{filter:brightness(1.22)}
+.spark{position:fixed;pointer-events:none;z-index:9999;font-size:18px;
+  animation:spark-fly .95s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes spark-fly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
+
+/* oneliner + card quote */
+.oneliner{margin:-22px 0 28px;padding:10px 0 10px 15px;border-left:2px solid var(--pink);
+  font-size:14px;line-height:1.65;color:var(--ink);opacity:.9}
+.card .rq{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:12px;color:var(--pink);line-height:1.5}
+
+/* rank bars */
+.rank{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:118px 1fr 54px;align-items:center;gap:14px;
+  text-decoration:none;color:inherit}
+.row .who{font-size:14px;text-align:right;color:var(--ink);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;opacity:0;transform:translateX(-8px);transition:.5s cubic-bezier(.2,.7,.2,1)}
+.track{position:relative;height:22px;background:rgba(255,255,255,.04);border-radius:6px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;
+  background:linear-gradient(90deg,rgba(255,92,138,.85),rgba(167,139,250,.85));
+  transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.row .num{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;opacity:0;transition:.5s .15s}
+.row.in .who{opacity:1;transform:none}
+.row.in .num{opacity:1}
+.row.in .fill{width:var(--w)}
+.row:nth-child(1) .fill{background:linear-gradient(90deg,#ff5c8a,#ff8fab)}
+.row:nth-child(2) .fill{background:linear-gradient(90deg,#a78bfa,#c4b5fd)}
+.row:nth-child(3) .fill{background:linear-gradient(90deg,#5ce1e6,#7dd3fc)}
+
+/* words */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:baseline;gap:7px;padding:9px 14px;border:1px solid var(--line);
+  border-radius:999px;background:rgba(20,20,28,.7);opacity:0;transform:translateY(8px);
+  transition:.45s cubic-bezier(.2,.7,.2,1)}
+.chip.in{opacity:1;transform:none}
+.chip b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.chip span{font-size:13px;color:var(--dim)}
+
+/* months */
+.months{display:flex;align-items:stretch;gap:7px;height:240px;padding-top:8px}
+.mcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.mtrack{flex:1;display:flex;align-items:flex-end;width:100%;min-height:0}
+.mcol .mval{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;opacity:0;transition:.5s .2s}
+.mcol .mbar{width:100%;border-radius:6px 6px 0 0;height:0;display:block;
+  background:linear-gradient(180deg,rgba(255,92,138,.95),rgba(167,139,250,.5));
+  transition:height .8s cubic-bezier(.2,.7,.2,1)}
+.mcol .mpct{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+.mcol .mlab{font-size:11px;color:var(--dim);letter-spacing:.02em}
+.mcol.in .mbar{height:var(--h)}
+.mcol.in .mval{opacity:1}
+@media(max-width:560px){.months{gap:4px;height:190px}.mcol .mpct{display:none}}
+
+/* routes */
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:rgba(20,20,28,.72);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:13px;letter-spacing:.14em;color:var(--dim);font-weight:600;margin-bottom:14px}
+.card .lead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.card .lead b{font-size:22px;letter-spacing:-.02em}
+.card .lead i{font-style:normal;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.card ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.card li{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);gap:12px}
+.card li b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* lick */
+.lick{display:flex;flex-direction:column;gap:11px}
+.lick-row{display:grid;grid-template-columns:132px 1fr 46px;gap:14px;align-items:center}
+.lick-row .who{font-size:14px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lick-bar{position:relative;height:30px;border-radius:8px;overflow:hidden;
+  background:rgba(255,255,255,.04)}
+.lick-bar .f{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;
+  background:linear-gradient(90deg,rgba(255,209,102,.9),rgba(255,92,138,.9));
+  transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.lick-row .lv{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+.lick-row.in .f{width:var(--w)}
+.lick-row.honest .f{background:linear-gradient(90deg,rgba(92,225,230,.92),rgba(120,230,180,.9))}
+.lick-row.honest .lv{color:var(--cyan)}
+.lick-row.repress .f{background:linear-gradient(90deg,rgba(167,139,250,.92),rgba(255,92,138,.9))}
+.lick-row.repress .lv{color:var(--violet)}
+.lick-row.pure .f{background:linear-gradient(90deg,rgba(255,143,170,.95),rgba(255,209,102,.9))}
+.lick-row.pure .lv{color:var(--pink)}
+.lick-row.rude .f{background:linear-gradient(90deg,rgba(255,92,92,.95),rgba(255,160,90,.9))}
+.lick-row.rude .lv{color:#ff7b6b}
+.lick-row.break .f{background:linear-gradient(90deg,rgba(125,211,252,.95),rgba(167,139,250,.9))}
+.lick-row.break .lv{color:#7dd3fc}
+.lick-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 22px;
+  margin-top:20px;font-size:12px;color:var(--dim)}
+.lick-detail b{color:var(--ink)}
+
+/* basis */
+.basis{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:13px 16px;
+  background:rgba(20,20,28,.6)}
+.basis summary{cursor:pointer;font-size:12px;letter-spacing:.12em;color:var(--pink);list-style:none;outline:none;font-weight:600}
+.basis summary::-webkit-details-marker{display:none}
+.basis summary::before{content:"📎 依据 · 收起"}
+.basis:not([open]) summary::before{content:"📎 依据 · 展开"}
+.basis .body{margin-top:10px;font-size:12px;line-height:1.95;color:var(--dim);
+  padding-top:10px;border-top:1px dashed var(--line)}
+.basis .body b{color:var(--ink)}
+.basis .body code{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold);word-break:break-word}
+.basis .body p+p{margin-top:6px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.q{background:rgba(20,20,28,.72);border:1px solid var(--line);border-left:2px solid var(--pink);
+  border-radius:10px;padding:15px 17px;opacity:0;transform:translateY(10px);
+  transition:.5s cubic-bezier(.2,.7,.2,1)}
+.q.in{opacity:1;transform:none}
+.q p{font-size:14px;line-height:1.6}
+.q cite{display:block;margin-top:9px;font-size:11px;font-style:normal;color:var(--dim);
+  letter-spacing:.06em}
+
+footer{border-top:1px solid var(--line);padding-top:28px;color:var(--dim);font-size:12px;line-height:1.9}
+footer b{color:var(--ink)}
+
+@media(max-width:560px){
+  .row{grid-template-columns:88px 1fr 42px;gap:10px}
+  .row .who{font-size:12px}
+  .lick-row{grid-template-columns:92px 1fr 40px;gap:10px}
+  .lick-row .who{font-size:12px}
+  .stats{gap:9px}
+  .stat{padding:14px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .row .who,.row .num,.chip,.q{opacity:1!important;transform:none!important}
+  .row .fill,.lick-bar .f{width:var(--w)!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="kicker">🤡 群聊记录 · 年度考古</p>
+    <h1>小丑学院<br><em>「女」字学报告</em></h1>
+    <p class="sub">把 <b>99,445</b> 条文字消息过一遍，看看 <b>「女」</b>这个字在群里究竟被谁、以什么姿势反复提起。</p>
+    <div class="stats">
+      <div class="stat"><b>1,632</b><span>含「女」消息</span></div>
+      <div class="stat"><b>99,445</b><span>文字消息总数</span></div>
+      <div class="stat"><b>48</b><span>发过言的人</span></div>
+    </div>
+    <p class="scroll">向下滚动 ↓</p>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>👑 谁最爱提「女」</h2></div>
+    <p class="note">口径：剔除撤回，剥离 @ 昵称与回复前缀，正文含「女」的消息条数（不是出现次数）。</p>
+    <p class="oneliner">「菠萝吹雪 316 条独占鳌头，比第二名多出 76 条——嘴上最不老实的那个。」</p>
+    <div class="rank" id="rank"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>样本</b> · 语料库全部 134,251 条消息中的 <b>99,445 条纯文本</b>（<code>kind=text</code>），剔除撤回。图片、表情包、卡片不参与。</p>
+      <p><b>清洗</b> · 先剥离微信的 @ 提及（<code>@昵称\u2005</code>，U+2005 终止）与 <code>wxid_xxx:\n</code> 回复前缀。全群 48 人昵称里没有「女」字，无 @ 误伤。</p>
+      <p><b>计法</b> · 一条消息只要正文含「女」就计 1 条，不按出现次数。含「女」共 <b>1,632</b> 条，占文本消息 1.64%。</p>
+      <p><b>局限</b> · 纯字面匹配，不辨语义/反讽/引用；「女的」这种口语指代也会计入。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>💬 都在说什么「女」</h2></div>
+    <p class="note">同一类词有重叠，一条消息可能同时命中多个词，所以加起来会大于 1,632。</p>
+    <p class="oneliner">「「女的」412 次碾压全场——大家嘴上说「女生」，心里想的其实是「女的」。」</p>
+    <div class="rank" id="words"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>词表</b> · <code>女的 女人 女朋友 女生 美女 女同 女儿 男女 女装 少女 妇女 女神 妹子</code> 共 13 个，子串计数。</p>
+      <p><b>重叠</b> · 「女的」也会命中「女朋友」类语境吗？不——「女朋友」不含「女的」。但「女人」与「女的」可以同条命中，所以 13 个词之和 &gt; 1,632。</p>
+      <p><b>局限</b> · 没有分词，短词（女/女的）会吃掉长词的上下文。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>📅 哪个月最想女</h2></div>
+    <p class="note">按消息时间归月，条数是含「女」消息数，括号里是占当月文本消息的比例。按条数从多到少排。</p>
+    <p class="oneliner">「7 月 243 条冲到顶峰，9 月只剩 35 条——暑假一结束，心思就没了。」</p>
+    <div class="rank" id="months"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>归月</b> · 用每条消息的 <code>ts</code> 按本机时区取年月，覆盖 2026-02 ~ 2026-12。</p>
+      <p><b>占比</b> · 当月含「女」文本条数 ÷ 当月全部文本条数。2 月只有 3,990 条文本，样本少所以占比偏高。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>🧭 三条路线</h2></div>
+    <p class="note">同一个「女」字，三种用法。</p>
+    <p class="oneliner">「女权纠察队队长菠萝吹雪、找对象冠军百事可樂、鉴赏冠军 Life's good——各司其职。」</p>
+    <div class="routes" id="routes"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>女权纠察队</b> · 含「女」的消息里再命中 <code>女权 / 女拳 / 拳师</code>。</p>
+      <p><b>找对象</b> · 命中 <code>女朋友 / 对象 / 相亲 / 脱单 / 结婚 / 恋爱 / 处对象</code>。</p>
+      <p><b>美女鉴赏</b> · 命中 <code>美女 / 黑丝 / 长腿 / 腿 / 色 / 涩 / 老婆</code>。</p>
+      <p><b>局限</b> · 单字「腿」「色」误伤率高（火腿、颜色），仅作娱乐参考。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>🐕 舔狗指数</h2></div>
+    <p class="note">纯娱乐口径：找对象 40% + 女权/女拳 25% + 自称舔狗 20% + 深夜发言 15%，各自归一后加权。不是人格鉴定。</p>
+    <p class="oneliner">「长风 以 68.9 分一骑绝尘——他说「我除了当舔狗还能干啥」的时候，是认真的。」</p>
+    <div class="lick" id="lick"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>权重</b> · 找对象 <b>40%</b> ＋ 女权/女拳 <b>25%</b> ＋ 自称舔狗 <b>20%</b> ＋ 深夜发言 <b>15%</b>。</p>
+      <p><b>归一化</b> · 每个维度在本榜（发言 ≥400 条的 24 人）内做 min-max 归一化到 0~1，再按权重加权 ×100。</p>
+      <p><b>词表</b> · 找对象 <code>女朋友 对象 相亲 脱单 结婚 恋爱 处对象</code>；女权 <code>女权 女拳 拳师</code>。</p>
+      <p><b>自称舔狗</b> · 正则 <code>(我|自己|咱)[^。！？]{0,6}舔 \| 我是(个)?舔狗 \| 我舔</code>，用来把「舔」的自我宣称和骂别人分开。</p>
+      <p><b>深夜</b> · 0~5 点发言占该人文本消息的比例。</p>
+      <p><b>局限</b> · 关键词只能抓字面，反讽、玩梗、引用他人说的话都会被算进去。</p>
+    </div></details>
+    <div class="lick-detail" id="lickDetail"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">06</span><h2>😇 老实人指数</h2></div>
+    <p class="note">纯娱乐口径：脏话密度 35%（越低越高分）+ 抽象梗 25%（越低越高分）+ 老实词 25% + 深夜发言 15%（越低越高分）。只统计发言 ≥400 条的人。</p>
+    <p class="oneliner">「h 以 80.9 分当选全群最老实——但他只发了 882 条，是榜上样本最少的一个。」</p>
+    <div class="lick" id="honest"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>权重</b> · 脏话密度 <b>35%（反向）</b> ＋ 抽象梗 <b>25%（反向）</b> ＋ 老实词 <b>25%</b> ＋ 深夜 <b>15%（反向）</b>。</p>
+      <p><b>脏话词表</b> · <code>傻逼 傻比 煞笔 sb 操 艹 草泥马 尼玛 他妈 妈的 滚蛋 贱 废物 垃圾 狗东西 死妈 nmsl cnm 去死 傻狗 蠢</code></p>
+      <p><b>抽象梗词表</b> · <code>绷 乐 典 急 孝 麻了 逆天 抽象 赢 笑死 hhh 233 啊对对对 确实 急了 破防 小丑 寄 孝子 缝合 多少沾点</code></p>
+      <p><b>老实词词表</b> · <code>不知道 不太懂 不懂 不会 对不起 抱歉 我错了 谢谢 请教 请问 麻烦 好的 收到 嗯嗯 是我不对 我尽力</code></p>
+      <p><b>注意</b> · 词表含单字（乐/急/寄/典/孝），会误伤「乐刻」「急招」「邮寄」「逆天者（游戏难度）」——比如 HHX 宽松口径 2.30%，只用多字词复算是 1.42%。</p>
+      <p><b>局限</b> · 这是词频，不是道德评价。</p>
+    </div></details>
+    <div class="lick-detail" id="honestDetail"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">07</span><h2>🥵 性压抑指数</h2></div>
+    <p class="note">纯娱乐口径：含「女」占比 30% + 深夜发言 20% + 找对象 25% + 美色相关 25%。只统计发言 ≥400 条的人。</p>
+    <p class="oneliner">「长风 又赢了，68.9 分——含女密度、深夜发言、找对象三项全高，属实无处安放。」</p>
+    <div class="lick" id="repress"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>权重</b> · 含「女」占比 <b>30%</b> ＋ 深夜发言 <b>20%</b> ＋ 找对象 <b>25%</b> ＋ 美色相关 <b>25%</b>。</p>
+      <p><b>含「女」占比</b> · 含「女」消息 ÷ 该人文本消息数（如菠萝吹雪 316/9514=3.3%）。</p>
+      <p><b>深夜</b> · 0~5 点发言占该人文本消息比例。</p>
+      <p><b>找对象词表</b> · <code>女朋友 对象 相亲 脱单 结婚 恋爱 处对象</code>；<b>美色词表</b> · <code>美女 黑丝 长腿 腿 色 涩 老婆</code>。</p>
+      <p><b>归一化</b> · 四个维度在该榜 24 人内 min-max 到 0~1，加权 ×100。发言 &lt;400 条者不参与排名。</p>
+      <p><b>局限</b> · 同样受单字误伤（腿/色）和语义影响（骂色批也会被算进「色」）。</p>
+    </div></details>
+    <div class="lick-detail" id="repressDetail"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">08</span><h2>💘 纯爱指数</h2></div>
+    <p class="note">纯娱乐口径：纯爱字面 35% + 爱/表白 30% + 婚恋 35%，按绝对次数归一化。只统计发言 ≥400 条的人。</p>
+    <p class="oneliner">「菠萝吹雪 97.0 分登顶——7 次「纯爱」加 232 次「老婆」，纯爱批发商实锤。」</p>
+    <div class="lick" id="pure"></div>
+    <div class="lick-detail" id="pureDetail"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>权重</b> · 纯爱字面 <b>35%</b> ＋ 爱/表白 <b>30%</b> ＋ 婚恋/老婆 <b>35%</b>。</p>
+      <p><b>纯爱字面</b> · <code>纯爱 纯爱战士 纯爱战神</code>；<b>爱/表白</b> · <code>喜欢你 我喜欢你 爱你 我爱你 想你 表白 告白 心动 想和你</code>；<b>婚恋</b> · <code>老婆 媳妇 女朋友 对象 结婚 娶 嫁 恋爱 约会 在一起</code>。</p>
+      <p><b>计法</b> · 与前几个指数不同，这里用<b>绝对次数</b>而非密度：每条维度按最高者归一到 1，再加权 ×100。原因是「纯爱」出现得很少（全群仅几十次），用密度会让样本小的人虚高。</p>
+      <p><b>样本</b> · 发言 ≥400 条的 24 人。</p>
+      <p><b>局限</b> · 「老婆」多半是「你老婆」梗，不是真纯爱；关键词不辨语境。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">09</span><h2>🤬 没素质指数</h2></div>
+    <p class="note">纯娱乐口径：脏话密度 55% + 抽象梗 15% + 攻击词 15% + 感叹号 15%，归一化后加权。只统计发言 ≥400 条的人。</p>
+    <p class="oneliner">「木木 70.0 分荣膺全群最没素质——脏话密度 4.87%，以 0.11 个百分点领先 X。」</p>
+    <div class="lick" id="rude"></div>
+    <div class="lick-detail" id="rudeDetail"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>权重</b> · 脏话密度 <b>55%</b> ＋ 抽象梗 <b>15%</b> ＋ 攻击词 <b>15%</b> ＋ 感叹号 <b>15%</b>。</p>
+      <p><b>脏话词表</b> · <code>傻逼 傻比 煞笔 sb 操 艹 草泥马 尼玛 他妈 妈的 滚蛋 贱 废物 垃圾 狗东西 死妈 nmsl cnm 去死 傻狗 蠢</code></p>
+      <p><b>抽象梗词表</b> · <code>绷 乐 典 急 孝 麻了 逆天 抽象 赢 笑死 hhh 233 啊对对对 确实 急了 破防 小丑 寄 孝子 缝合 多少沾点</code></p>
+      <p><b>攻击词表</b> · <code>女权 女拳 拳师 弱智 低能 脑残 智障</code></p>
+      <p><b>感叹号</b> · 每条消息里的 <code>!</code> 与 <code>！</code> 计数 ÷ 该人文本消息数。</p>
+      <p><b>归一化</b> · 四维在 24 人内 min-max 到 0~1，加权 ×100；与老实人指数 06 基本互为镜像。</p>
+      <p><b>局限</b> · 单字词误伤（乐刻/急招/邮寄）同样存在；「女权」本身是话题词，不一定是骂人。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">10</span><h2>💥 最容易破防指数</h2></div>
+    <p class="note">纯娱乐口径：「破防」字面 30% + 情绪词密度 30% + 感叹/问号密度 20% + 撤回次数 20%。只统计发言 ≥400 条的人。</p>
+    <p class="oneliner">「长风 以 74.8 分登顶——12 次「破防」、一年撤回 300 条，破防三次元实锤。」</p>
+    <div class="lick" id="breakdown"></div>
+    <div class="lick-detail" id="breakdownDetail"></div>
+    <details class="basis" open><summary></summary><div class="body">
+      <p><b>权重</b> · 「破防」字面 <b>30%</b> ＋ 情绪词密度 <b>30%</b> ＋ 感叹/问号密度 <b>20%</b> ＋ 撤回次数 <b>20%</b>。</p>
+      <p><b>破防字面</b> · 正文含「破防」的消息条数（占本人文本消息比例）。</p>
+      <p><b>情绪词表</b> · <code>破防 急了 气死 无语 服了 绷不住 麻了 草 艹 尼玛 他妈 妈的 被气 崩溃 烦死 受不了 火大 血压</code></p>
+      <p><b>感叹/问号</b> · 每条 <code>! ！ ? ？</code> 计数 ÷ 该人文本消息数。</p>
+      <p><b>撤回</b> · 系统消息<code>"X" 撤回了一条消息</code>的计数，按人归口。</p>
+      <p><b>归一化</b> · 四维在 24 人内 min-max 到 0~1，加权 ×100。</p>
+      <p><b>局限</b> · 「破防」本身是群里的梗词；撤回不一定是破防（也可能是发错图）。</p>
+    </div></details>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">11</span><h2>🎬 原话存档</h2></div>
+    <p class="note">都是公开群里的原话，断章取义，纯属整活。</p>
+    <p class="oneliner">「八句话，八个现场——断章取义，纯属整活。」</p>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <footer>
+    <p><b>数据来源</b> · WeChat 群聊记录，134,251 条消息 / 99,445 条纯文本</p>
+    <p><b>生成方式</b> · GroupRecap 语料库本地统计，全部计算在本机完成，无任何联网请求</p>
+    <p><b>免责声明</b> · 这是一份群内玩笑向的数据考古，所有排名只统计字面，不代表任何人格或立场</p>
+    <p><b>口径总则</b> · 所有指数均为「文本关键词 + 归一化加权」，样本为 99,445 条纯文本消息（剔除撤回）；图片、表情包、语音、卡片不参与；四个指数都只排发言 ≥400 条的 24 人。</p>
+  </footer>
+</main>
+
+<script>
+const DATA = {"breakdown": [{"name": "木木", "total": 4786, "po": 7, "emoPct": 3.97, "markPct": 5.9, "rev": 41, "score": 78.4}, {"name": "长风", "total": 7846, "po": 12, "emoPct": 2.97, "markPct": 5.2, "rev": 23, "score": 63.4}, {"name": "HHX", "total": 3870, "po": 7, "emoPct": 1.89, "markPct": 4.8, "rev": 3, "score": 51.1}, {"name": "日落与皖风", "total": 1762, "po": 1, "emoPct": 1.36, "markPct": 6.7, "rev": 54, "score": 48.7}, {"name": "🗽", "total": 4121, "po": 0, "emoPct": 2.67, "markPct": 11.5, "rev": 0, "score": 39.4}, {"name": "Life's good", "total": 8217, "po": 1, "emoPct": 2.46, "markPct": 2.3, "rev": 36, "score": 34.9}, {"name": "mr", "total": 1065, "po": 0, "emoPct": 2.25, "markPct": 10.9, "rev": 0, "score": 34.8}, {"name": "菠萝吹雪", "total": 9514, "po": 8, "emoPct": 2.48, "markPct": 2.7, "rev": 0, "score": 34.6}, {"name": "Jaksonkoda", "total": 1568, "po": 2, "emoPct": 0.64, "markPct": 6.0, "rev": 2, "score": 34.0}, {"name": "Totoro", "total": 6696, "po": 2, "emoPct": 1.12, "markPct": 4.5, "rev": 37, "score": 31.8}, {"name": "X", "total": 3195, "po": 1, "emoPct": 2.47, "markPct": 4.7, "rev": 3, "score": 30.8}, {"name": "Cicada", "total": 2138, "po": 0, "emoPct": 2.01, "markPct": 9.2, "rev": 0, "score": 29.5}, {"name": "是夜.", "total": 913, "po": 0, "emoPct": 2.96, "markPct": 1.3, "rev": 0, "score": 21.8}, {"name": "Root", "total": 695, "po": 0, "emoPct": 1.01, "markPct": 8.6, "rev": 1, "score": 20.6}, {"name": "Z", "total": 10717, "po": 3, "emoPct": 0.65, "markPct": 3.7, "rev": 14, "score": 17.5}, {"name": "季青", "total": 2180, "po": 0, "emoPct": 1.28, "markPct": 5.3, "rev": 2, "score": 16.7}, {"name": "Vᴇғᴏɴᴅ", "total": 1737, "po": 0, "emoPct": 0.52, "markPct": 6.8, "rev": 0, "score": 12.7}, {"name": "h", "total": 882, "po": 0, "emoPct": 1.36, "markPct": 3.1, "rev": 0, "score": 12.2}, {"name": "He叶", "total": 1032, "po": 0, "emoPct": 0.68, "markPct": 4.8, "rev": 4, "score": 11.6}, {"name": "路小雨", "total": 813, "po": 0, "emoPct": 0.86, "markPct": 3.4, "rev": 1, "score": 9.3}, {"name": "百事可樂", "total": 7497, "po": 0, "emoPct": 0.71, "markPct": 3.9, "rev": 0, "score": 8.6}, {"name": "Aye", "total": 11779, "po": 2, "emoPct": 0.54, "markPct": 2.3, "rev": 0, "score": 6.8}, {"name": "L", "total": 2845, "po": 0, "emoPct": 0.28, "markPct": 2.0, "rev": 9, "score": 4.6}, {"name": "翻斗花园胡图图", "total": 2474, "po": 0, "emoPct": 0.69, "markPct": 1.4, "rev": 0, "score": 3.5}], "rude": [{"name": "木木", "total": 4786, "dirty": 4.87, "abst": 1.82, "attack": 0.06, "bang": 0.06, "score": 70.0}, {"name": "X", "total": 3195, "dirty": 4.76, "abst": 1.19, "attack": 0.06, "bang": 0.25, "score": 64.4}, {"name": "长风", "total": 7846, "dirty": 3.25, "abst": 2.06, "attack": 0.11, "bang": 1.33, "score": 58.8}, {"name": "菠萝吹雪", "total": 9514, "dirty": 2.84, "abst": 1.7, "attack": 0.27, "bang": 0.33, "score": 56.1}, {"name": "🗽", "total": 4121, "dirty": 3.2, "abst": 1.09, "attack": 0.0, "bang": 4.34, "score": 54.9}, {"name": "Totoro", "total": 6696, "dirty": 2.88, "abst": 2.0, "attack": 0.0, "bang": 1.03, "score": 46.3}, {"name": "Cicada", "total": 2138, "dirty": 2.9, "abst": 1.54, "attack": 0.05, "bang": 0.14, "score": 42.6}, {"name": "是夜.", "total": 913, "dirty": 3.5, "abst": 0.55, "attack": 0.0, "bang": 0.0, "score": 39.5}, {"name": "HHX", "total": 3870, "dirty": 1.81, "abst": 2.3, "attack": 0.03, "bang": 0.59, "score": 35.1}, {"name": "Root", "total": 695, "dirty": 1.29, "abst": 2.3, "attack": 0.0, "bang": 1.15, "score": 29.1}, {"name": "mr", "total": 1065, "dirty": 2.63, "abst": 0.47, "attack": 0.0, "bang": 0.0, "score": 27.9}, {"name": "季青", "total": 2180, "dirty": 1.61, "abst": 1.61, "attack": 0.05, "bang": 0.46, "score": 27.8}, {"name": "Life's good", "total": 8217, "dirty": 1.83, "abst": 1.33, "attack": 0.05, "bang": 0.19, "score": 27.7}, {"name": "百事可樂", "total": 7497, "dirty": 1.65, "abst": 1.56, "attack": 0.01, "bang": 0.11, "score": 25.1}, {"name": "日落与皖风", "total": 1762, "dirty": 1.19, "abst": 1.48, "attack": 0.0, "bang": 1.7, "score": 23.4}, {"name": "路小雨", "total": 813, "dirty": 1.6, "abst": 0.74, "attack": 0.0, "bang": 0.0, "score": 17.0}, {"name": "Z", "total": 10717, "dirty": 0.85, "abst": 1.5, "attack": 0.03, "bang": 0.28, "score": 16.0}, {"name": "L", "total": 2845, "dirty": 0.98, "abst": 1.58, "attack": 0.0, "bang": 0.0, "score": 15.8}, {"name": "Aye", "total": 11779, "dirty": 1.17, "abst": 0.72, "attack": 0.01, "bang": 0.09, "score": 12.3}, {"name": "Jaksonkoda", "total": 1568, "dirty": 1.21, "abst": 0.64, "attack": 0.0, "bang": 0.06, "score": 11.6}, {"name": "翻斗花园胡图图", "total": 2474, "dirty": 0.93, "abst": 1.09, "attack": 0.0, "bang": 0.04, "score": 11.5}, {"name": "Vᴇғᴏɴᴅ", "total": 1737, "dirty": 0.81, "abst": 1.15, "attack": 0.0, "bang": 0.23, "score": 11.0}, {"name": "He叶", "total": 1032, "dirty": 0.48, "abst": 1.55, "attack": 0.0, "bang": 0.19, "score": 9.9}, {"name": "h", "total": 882, "dirty": 1.13, "abst": 0.34, "attack": 0.0, "bang": 0.11, "score": 8.5}], "pure": [{"name": "菠萝吹雪", "total": 9514, "pure": 7, "love": 18, "fam": 232, "score": 97.0}, {"name": "百事可樂", "total": 7497, "pure": 5, "love": 20, "fam": 132, "score": 74.9}, {"name": "Z", "total": 10717, "pure": 3, "love": 15, "fam": 153, "score": 60.6}, {"name": "Life's good", "total": 8217, "pure": 6, "love": 6, "fam": 138, "score": 59.8}, {"name": "长风", "total": 7846, "pure": 2, "love": 8, "fam": 207, "score": 53.2}, {"name": "Aye", "total": 11779, "pure": 1, "love": 19, "fam": 122, "score": 51.9}, {"name": "木木", "total": 4786, "pure": 4, "love": 4, "fam": 123, "score": 44.6}, {"name": "Totoro", "total": 6696, "pure": 1, "love": 6, "fam": 102, "score": 29.4}, {"name": "Cicada", "total": 2138, "pure": 2, "love": 6, "fam": 51, "score": 26.7}, {"name": "X", "total": 3195, "pure": 2, "love": 1, "fam": 68, "score": 21.8}, {"name": "🗽", "total": 4121, "pure": 0, "love": 7, "fam": 31, "score": 15.2}, {"name": "翻斗花园胡图图", "total": 2474, "pure": 0, "love": 8, "fam": 19, "score": 14.9}, {"name": "季青", "total": 2180, "pure": 2, "love": 1, "fam": 14, "score": 13.6}, {"name": "HHX", "total": 3870, "pure": 1, "love": 2, "fam": 36, "score": 13.4}, {"name": "日落与皖风", "total": 1762, "pure": 0, "love": 3, "fam": 39, "score": 10.4}, {"name": "He叶", "total": 1032, "pure": 1, "love": 1, "fam": 19, "score": 9.4}, {"name": "Vᴇғᴏɴᴅ", "total": 1737, "pure": 1, "love": 1, "fam": 18, "score": 9.2}, {"name": "Jaksonkoda", "total": 1568, "pure": 0, "love": 3, "fam": 18, "score": 7.2}, {"name": "L", "total": 2845, "pure": 0, "love": 3, "fam": 17, "score": 7.1}, {"name": "h", "total": 882, "pure": 1, "love": 0, "fam": 10, "score": 6.5}, {"name": "Root", "total": 695, "pure": 1, "love": 0, "fam": 4, "score": 5.6}, {"name": "路小雨", "total": 813, "pure": 0, "love": 3, "fam": 2, "score": 4.8}, {"name": "mr", "total": 1065, "pure": 0, "love": 1, "fam": 15, "score": 3.8}, {"name": "是夜.", "total": 913, "pure": 0, "love": 0, "fam": 14, "score": 2.1}], "repress": [{"name": "长风", "total": 7846, "womanPct": 3.1, "nightPct": 2.8, "seekPct": 0.57, "lookPct": 0.14, "score": 68.9}, {"name": "He叶", "total": 1032, "womanPct": 3.0, "nightPct": 1.3, "seekPct": 0.58, "lookPct": 0.19, "score": 67.5}, {"name": "Life's good", "total": 8217, "womanPct": 2.2, "nightPct": 0.4, "seekPct": 0.27, "lookPct": 0.35, "score": 55.1}, {"name": "菠萝吹雪", "total": 9514, "womanPct": 3.3, "nightPct": 0.7, "seekPct": 0.13, "lookPct": 0.11, "score": 44.5}, {"name": "百事可樂", "total": 7497, "womanPct": 1.6, "nightPct": 0.6, "seekPct": 0.63, "lookPct": 0.08, "score": 44.2}, {"name": "翻斗花园胡图图", "total": 2474, "womanPct": 1.2, "nightPct": 6.8, "seekPct": 0.2, "lookPct": 0.08, "score": 41.3}, {"name": "🗽", "total": 4121, "womanPct": 1.9, "nightPct": 1.0, "seekPct": 0.12, "lookPct": 0.15, "score": 33.1}, {"name": "Cicada", "total": 2138, "womanPct": 1.5, "nightPct": 0.3, "seekPct": 0.28, "lookPct": 0.14, "score": 32.7}, {"name": "Root", "total": 695, "womanPct": 2.0, "nightPct": 3.3, "seekPct": 0.14, "lookPct": 0.0, "score": 31.5}, {"name": "木木", "total": 4786, "womanPct": 1.9, "nightPct": 0.0, "seekPct": 0.17, "lookPct": 0.13, "score": 30.5}, {"name": "Z", "total": 10717, "womanPct": 1.3, "nightPct": 0.9, "seekPct": 0.15, "lookPct": 0.18, "score": 29.7}, {"name": "Aye", "total": 11779, "womanPct": 1.0, "nightPct": 0.7, "seekPct": 0.35, "lookPct": 0.04, "score": 24.3}, {"name": "是夜.", "total": 913, "womanPct": 0.8, "nightPct": 2.7, "seekPct": 0.33, "lookPct": 0.0, "score": 24.3}, {"name": "X", "total": 3195, "womanPct": 1.1, "nightPct": 1.5, "seekPct": 0.31, "lookPct": 0.0, "score": 23.3}, {"name": "Jaksonkoda", "total": 1568, "womanPct": 1.2, "nightPct": 0.4, "seekPct": 0.32, "lookPct": 0.0, "score": 21.4}, {"name": "Vᴇғᴏɴᴅ", "total": 1737, "womanPct": 1.1, "nightPct": 0.4, "seekPct": 0.06, "lookPct": 0.12, "score": 18.1}, {"name": "Totoro", "total": 6696, "womanPct": 1.2, "nightPct": 0.7, "seekPct": 0.1, "lookPct": 0.06, "score": 18.0}, {"name": "路小雨", "total": 813, "womanPct": 2.0, "nightPct": 0.0, "seekPct": 0.0, "lookPct": 0.0, "score": 16.1}, {"name": "季青", "total": 2180, "womanPct": 0.7, "nightPct": 0.0, "seekPct": 0.18, "lookPct": 0.05, "score": 12.7}, {"name": "mr", "total": 1065, "womanPct": 0.8, "nightPct": 0.0, "seekPct": 0.09, "lookPct": 0.0, "score": 7.0}, {"name": "L", "total": 2845, "womanPct": 0.5, "nightPct": 0.4, "seekPct": 0.14, "lookPct": 0.0, "score": 6.8}, {"name": "HHX", "total": 3870, "womanPct": 0.5, "nightPct": 0.3, "seekPct": 0.08, "lookPct": 0.0, "score": 4.0}, {"name": "h", "total": 882, "womanPct": 0.6, "nightPct": 0.6, "seekPct": 0.0, "lookPct": 0.0, "score": 2.8}, {"name": "日落与皖风", "total": 1762, "womanPct": 0.5, "nightPct": 0.0, "seekPct": 0.06, "lookPct": 0.0, "score": 2.3}], "honest": [{"name": "h", "total": 882, "dirty": 1.13, "abst": 0.34, "honest": 2.04, "night": 0.6, "score": 80.9}, {"name": "Jaksonkoda", "total": 1568, "dirty": 1.21, "abst": 0.64, "honest": 1.59, "night": 0.4, "score": 72.6}, {"name": "翻斗花园胡图图", "total": 2474, "dirty": 0.93, "abst": 1.09, "honest": 3.35, "night": 6.8, "score": 71.9}, {"name": "L", "total": 2845, "dirty": 0.98, "abst": 1.58, "honest": 2.53, "night": 0.4, "score": 71.4}, {"name": "日落与皖风", "total": 1762, "dirty": 1.19, "abst": 1.48, "honest": 2.44, "night": 0.0, "score": 71.1}, {"name": "路小雨", "total": 813, "dirty": 1.6, "abst": 0.74, "honest": 1.72, "night": 0.0, "score": 70.4}, {"name": "He叶", "total": 1032, "dirty": 0.48, "abst": 1.55, "honest": 2.13, "night": 1.3, "score": 70.0}, {"name": "Vᴇғᴏɴᴅ", "total": 1737, "dirty": 0.81, "abst": 1.15, "honest": 1.61, "night": 0.4, "score": 69.5}, {"name": "Aye", "total": 11779, "dirty": 1.17, "abst": 0.72, "honest": 1.26, "night": 0.7, "score": 68.0}, {"name": "Z", "total": 10717, "dirty": 0.85, "abst": 1.5, "honest": 1.83, "night": 0.9, "score": 65.6}, {"name": "是夜.", "total": 913, "dirty": 3.5, "abst": 0.55, "honest": 3.18, "night": 2.7, "score": 65.6}, {"name": "Life's good", "total": 8217, "dirty": 1.83, "abst": 1.33, "honest": 2.21, "night": 0.4, "score": 64.9}, {"name": "季青", "total": 2180, "dirty": 1.61, "abst": 1.61, "honest": 2.02, "night": 0.0, "score": 62.1}, {"name": "百事可樂", "total": 7497, "dirty": 1.65, "abst": 1.56, "honest": 1.99, "night": 0.6, "score": 60.7}, {"name": "mr", "total": 1065, "dirty": 2.63, "abst": 0.47, "honest": 0.75, "night": 0.0, "score": 56.2}, {"name": "菠萝吹雪", "total": 9514, "dirty": 2.84, "abst": 1.7, "honest": 2.29, "night": 0.7, "score": 52.1}, {"name": "🗽", "total": 4121, "dirty": 3.2, "abst": 1.09, "honest": 1.36, "night": 1.0, "score": 47.3}, {"name": "Cicada", "total": 2138, "dirty": 2.9, "abst": 1.54, "honest": 1.5, "night": 0.3, "score": 46.9}, {"name": "HHX", "total": 3870, "dirty": 1.81, "abst": 2.3, "honest": 1.34, "night": 0.3, "score": 44.5}, {"name": "长风", "total": 7846, "dirty": 3.25, "abst": 2.06, "honest": 2.77, "night": 2.8, "score": 44.1}, {"name": "Root", "total": 695, "dirty": 1.29, "abst": 2.3, "honest": 1.44, "night": 3.3, "score": 42.9}, {"name": "Totoro", "total": 6696, "dirty": 2.88, "abst": 2.0, "honest": 1.7, "night": 0.7, "score": 42.3}, {"name": "X", "total": 3195, "dirty": 4.76, "abst": 1.19, "honest": 1.94, "night": 1.5, "score": 38.2}, {"name": "木木", "total": 4786, "dirty": 4.87, "abst": 1.82, "honest": 1.73, "night": 0.0, "score": 30.6}], "meta": {"messages": 134251, "texts": 99445, "women": 1632, "people": 48}, "words": [{"word": "女的", "count": 412}, {"word": "女人", "count": 254}, {"word": "女朋友", "count": 220}, {"word": "女生", "count": 147}, {"word": "美女", "count": 86}, {"word": "女同", "count": 47}, {"word": "女儿", "count": 34}, {"word": "男女", "count": 21}, {"word": "女装", "count": 10}, {"word": "少女", "count": 7}, {"word": "妇女", "count": 5}, {"word": "女神", "count": 1}, {"word": "妹子", "count": 1}], "months": [{"month": "2026-02", "all": 3990, "women": 75, "pct": 1.88}, {"month": "2026-03", "all": 17536, "women": 232, "pct": 1.32}, {"month": "2026-04", "all": 12871, "women": 154, "pct": 1.2}, {"month": "2026-05", "all": 10879, "women": 167, "pct": 1.54}, {"month": "2026-06", "all": 9505, "women": 196, "pct": 2.06}, {"month": "2026-07", "all": 10752, "women": 243, "pct": 2.26}, {"month": "2026-08", "all": 10482, "women": 222, "pct": 2.12}, {"month": "2026-09", "all": 2853, "women": 35, "pct": 1.23}, {"month": "2026-10", "all": 4785, "women": 55, "pct": 1.15}, {"month": "2026-11", "all": 11857, "women": 186, "pct": 1.57}, {"month": "2026-12", "all": 3935, "women": 67, "pct": 1.7}], "people": [{"name": "菠萝吹雪", "total": 9514, "woman": 316, "pct": 3.3, "night": 68, "nightPct": 0.7, "seek": 12, "attack": 24, "look": 10, "selfLick": 0, "lickOther": 35, "at": [{"target": "长风 - (广州找工作的禁止咨询)", "count": 79}, {"target": "SHH", "count": 68}, {"target": "Totoro(转行版", "count": 49}], "lickScore": 39.9}, {"name": "长风", "total": 7846, "woman": 240, "pct": 3.1, "night": 217, "nightPct": 2.8, "seek": 45, "attack": 1, "look": 11, "selfLick": 3, "lickOther": 2, "at": [{"target": "X", "count": 77}, {"target": "Z", "count": 45}, {"target": "中作坊黑工", "count": 31}], "lickScore": 66.3}, {"name": "Life's good", "total": 8217, "woman": 180, "pct": 2.2, "night": 31, "nightPct": 0.4, "seek": 22, "attack": 2, "look": 29, "selfLick": 1, "lickOther": 10, "at": [{"target": "Z", "count": 22}, {"target": "木木", "count": 12}, {"target": "白了佛冷-打工难", "count": 6}], "lickScore": 26.9}, {"name": "Z", "total": 10717, "woman": 138, "pct": 1.3, "night": 95, "nightPct": 0.9, "seek": 16, "attack": 1, "look": 19, "selfLick": 1, "lickOther": 9, "at": [{"target": "Life's good", "count": 81}, {"target": "张小白", "count": 73}, {"target": "HHX", "count": 48}], "lickScore": 25.2}, {"name": "百事可樂", "total": 7497, "woman": 120, "pct": 1.6, "night": 47, "nightPct": 0.6, "seek": 47, "attack": 1, "look": 6, "selfLick": 0, "lickOther": 4, "at": [{"target": "SHH", "count": 114}, {"target": "HHX", "count": 68}, {"target": "木木", "count": 60}], "lickScore": 44.3}, {"name": "Aye", "total": 11779, "woman": 113, "pct": 1.0, "night": 82, "nightPct": 0.7, "seek": 41, "attack": 1, "look": 5, "selfLick": 0, "lickOther": 3, "at": [{"target": "mr", "count": 96}, {"target": "木木", "count": 51}, {"target": "我是超级无敌究极纯爱战士-小慈", "count": 46}], "lickScore": 41.6}, {"name": "木木", "total": 4786, "woman": 90, "pct": 1.9, "night": 0, "nightPct": 0.0, "seek": 8, "attack": 2, "look": 6, "selfLick": 0, "lickOther": 5, "at": [{"target": "Life's good", "count": 19}, {"target": "日落与皖风", "count": 10}, {"target": "X", "count": 8}], "lickScore": 8.9}, {"name": "Totoro", "total": 6696, "woman": 80, "pct": 1.2, "night": 48, "nightPct": 0.7, "seek": 7, "attack": 0, "look": 4, "selfLick": 0, "lickOther": 8, "at": [{"target": "SHH", "count": 22}, {"target": "X", "count": 21}, {"target": "Z", "count": 21}], "lickScore": 9.3}, {"name": "🗽", "total": 4121, "woman": 77, "pct": 1.9, "night": 43, "nightPct": 1.0, "seek": 5, "attack": 0, "look": 6, "selfLick": 5, "lickOther": 8, "at": [{"target": "Totoro(转行版", "count": 9}, {"target": "张小白", "count": 7}, {"target": "HHX", "count": 4}], "lickScore": 27.2}, {"name": "X", "total": 3195, "woman": 35, "pct": 1.1, "night": 49, "nightPct": 1.5, "seek": 10, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "Z", "count": 31}, {"target": "长风 - (广州找工作的禁止咨询)", "count": 30}, {"target": "HHX", "count": 23}], "lickScore": 11.9}, {"name": "Cicada", "total": 2138, "woman": 32, "pct": 1.5, "night": 6, "nightPct": 0.3, "seek": 6, "attack": 1, "look": 3, "selfLick": 0, "lickOther": 3, "at": [{"target": "我叫胡图图住翻斗花园2号楼1001室", "count": 4}, {"target": "Totoro(转行版", "count": 4}, {"target": "HHX", "count": 2}], "lickScore": 6.6}, {"name": "He叶", "total": 1032, "woman": 31, "pct": 3.0, "night": 13, "nightPct": 1.3, "seek": 6, "attack": 0, "look": 2, "selfLick": 0, "lickOther": 4, "at": [{"target": "mr", "count": 10}, {"target": "Z", "count": 8}, {"target": "好死不如赖活着", "count": 7}], "lickScore": 6.0}, {"name": "翻斗花园胡图图", "total": 2474, "woman": 29, "pct": 1.2, "night": 169, "nightPct": 6.8, "seek": 5, "attack": 0, "look": 2, "selfLick": 0, "lickOther": 0, "at": [{"target": "Totoro(转行版", "count": 28}, {"target": "HHX", "count": 7}, {"target": "Z", "count": 5}], "lickScore": 15.9}, {"name": "Vᴇғᴏɴᴅ", "total": 1737, "woman": 19, "pct": 1.1, "night": 7, "nightPct": 0.4, "seek": 1, "attack": 0, "look": 2, "selfLick": 1, "lickOther": 2, "at": [{"target": "Life's good", "count": 12}, {"target": "Z", "count": 3}, {"target": "张小白", "count": 3}], "lickScore": 5.3}, {"name": "Jaksonkoda", "total": 1568, "woman": 19, "pct": 1.2, "night": 6, "nightPct": 0.4, "seek": 5, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 1, "at": [{"target": "Totoro(转行版", "count": 11}, {"target": "SHH", "count": 9}, {"target": "满清焦黄旗绿帽子王", "count": 9}], "lickScore": 4.7}, {"name": "HHX", "total": 3870, "woman": 18, "pct": 0.5, "night": 12, "nightPct": 0.3, "seek": 3, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "Z", "count": 28}, {"target": "张小白", "count": 23}, {"target": "好死不如赖活着", "count": 17}], "lickScore": 0}, {"name": "路小雨", "total": 813, "woman": 16, "pct": 2.0, "night": 0, "nightPct": 0.0, "seek": 0, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "百事可樂（试岗被白嫖中）", "count": 3}, {"target": "百事可樂（8月中旬发6月工资）", "count": 3}, {"target": "Z", "count": 1}], "lickScore": 0}, {"name": "季青", "total": 2180, "woman": 15, "pct": 0.7, "night": 1, "nightPct": 0.0, "seek": 4, "attack": 0, "look": 1, "selfLick": 0, "lickOther": 1, "at": [{"target": "Z", "count": 6}, {"target": "张小白", "count": 5}, {"target": "Life's good", "count": 3}], "lickScore": 0}, {"name": "Root", "total": 695, "woman": 14, "pct": 2.0, "night": 23, "nightPct": 3.3, "seek": 1, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 3, "at": [{"target": "X", "count": 1}], "lickScore": 0}, {"name": "L", "total": 2845, "woman": 13, "pct": 0.5, "night": 11, "nightPct": 0.4, "seek": 4, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "百事可樂（错过了也不遗憾）", "count": 7}, {"target": "SHH", "count": 4}, {"target": "Totoro(转行版", "count": 4}], "lickScore": 0}, {"name": "日落与皖风", "total": 1762, "woman": 9, "pct": 0.5, "night": 0, "nightPct": 0.0, "seek": 1, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "Z", "count": 11}, {"target": "白了佛冷-打工难", "count": 8}, {"target": "CQ", "count": 5}], "lickScore": 0}, {"name": "mr", "total": 1065, "woman": 8, "pct": 0.8, "night": 0, "nightPct": 0.0, "seek": 1, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "第五次冷战", "count": 44}, {"target": "第五次倒泔水", "count": 19}, {"target": "30岁一切都好", "count": 17}], "lickScore": 0}, {"name": "是夜.", "total": 913, "woman": 7, "pct": 0.8, "night": 25, "nightPct": 2.7, "seek": 3, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "X", "count": 9}, {"target": "Totoro(转行版", "count": 4}, {"target": "我叫胡图图住翻斗花园2号楼1001室", "count": 3}], "lickScore": 0}, {"name": "h", "total": 882, "woman": 5, "pct": 0.6, "night": 5, "nightPct": 0.6, "seek": 0, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 1, "at": [{"target": "百事可樂（4月10日准时离职）", "count": 2}, {"target": "季青", "count": 1}, {"target": "明堡宗猪骑朕", "count": 1}], "lickScore": 0}, {"name": "🌵", "total": 340, "woman": 4, "pct": 1.2, "night": 0, "nightPct": 0.0, "seek": 0, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "Totoro(转行版", "count": 1}], "lickScore": 0}, {"name": "CQ", "total": 166, "woman": 2, "pct": 1.2, "night": 0, "nightPct": 0.0, "seek": 0, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [{"target": "日落与皖风", "count": 10}, {"target": "Life's good", "count": 8}, {"target": "30岁一切都好", "count": 3}], "lickScore": 0}, {"name": "lz", "total": 77, "woman": 1, "pct": 1.3, "night": 6, "nightPct": 7.8, "seek": 0, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 0, "at": [], "lickScore": 0}, {"name": "Peanut", "total": 264, "woman": 1, "pct": 0.4, "night": 0, "nightPct": 0.0, "seek": 0, "attack": 0, "look": 0, "selfLick": 0, "lickOther": 1, "at": [{"target": "Totoro(找工作第15天", "count": 1}, {"target": "X", "count": 1}], "lickScore": 0}]};
+const QUOTES = [["长风", "我除了当舔狗还能干啥"], ["长风", "我要是舔狗的话，我就不会想着要回来了"], ["Life's good", "不想儿女情长了，好累，我感觉我就是个舔狗"], ["🗽", "出门在外，小心女的"], ["长风", "我寻思再拉几个女生进来"], ["长风", "女的是这样的"], ["菠萝吹雪", "你不是舔着脸去宁波了吗"], ["百事可樂", "啥时候出来溜达溜达"]];
+
+const fmt = n => n.toLocaleString('en-US');
+const rankEl = document.getElementById('rank');
+const top15 = DATA.people.slice(0, 15);
+const max = top15[0].woman;
+top15.forEach(p => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<span class="who">${p.name}</span>
+    <span class="track"><span class="fill" style="--w:${(100 * p.woman / max).toFixed(1)}%"></span></span>
+    <span class="num" data-n="${p.woman}">0</span>`;
+  rankEl.appendChild(row);
+});
+
+const wordsEl = document.getElementById('words');
+const wordList = [...DATA.words].sort((a, b) => b.count - a.count);
+const maxW = wordList[0]?.count || 1;
+wordList.forEach(w => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<span class="who">${w.word}</span>
+    <span class="track"><span class="fill" style="--w:${(100 * w.count / maxW).toFixed(1)}%"></span></span>
+    <span class="num" data-n="${w.count}">0</span>`;
+  wordsEl.appendChild(row);
+});
+
+const monthsEl = document.getElementById('months');
+const mon = [...(DATA.months || [])].sort((a, b) => b.women - a.women);
+const maxM = mon[0]?.women || 1;
+mon.forEach(m => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  const label = m.month.slice(5).replace(/^0/, '') + '月';
+  row.innerHTML = `<span class="who">${label} ${m.pct}%</span>
+    <span class="track"><span class="fill" style="--w:${(100 * m.women / maxM).toFixed(1)}%"></span></span>
+    <span class="num" data-n="${m.women}">0</span>`;
+  monthsEl.appendChild(row);
+});
+
+const routesEl = document.getElementById('routes');
+const routes = [
+  {title: '女权纠察队', key: 'attack', unit: '次提到女权/女拳', hint: '提到「女权/女拳」的消息数', quote: '24 次，全群唯一指定拳师鉴定师'},
+  {title: '找对象', key: 'seek', unit: '次提到女朋友/对象/脱单', hint: '含「女朋友/对象/相亲/脱单/结婚/恋爱」', quote: '47 次想找对象，至今没找到'},
+  {title: '美女鉴赏', key: 'look', unit: '次触发美女/黑丝/腿/老婆', hint: '含「美女/黑丝/腿/色/涩/老婆」', quote: '29 次，说「美女」最自然的人'},
+];
+routes.forEach(r => {
+  const sorted = [...DATA.people].sort((a, b) => b[r.key] - a[r.key]).slice(0, 5);
+  const top3 = sorted.slice(0, 3);
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `<h3>${r.title.toUpperCase()}</h3>
+    <div class="lead"><b>${top3[0].name}</b><i>${top3[0][r.key]} 次</i></div>
+    <ul>${top3.map(p => `<li><span>${p.name}</span><b>${p[r.key]}</b></li>`).join('')}</ul>
+    <p class="rq">${r.quote}</p>`;
+  routesEl.appendChild(el);
+});
+
+const lickEl = document.getElementById('lick');
+const detailEl = document.getElementById('lickDetail');
+const lickTop = [...DATA.people].sort((a, b) => b.lickScore - a.lickScore).slice(0, 10);
+const maxS = lickTop[0].lickScore || 1;
+lickTop.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'lick-row';
+  r.innerHTML = `<span class="who">${p.name}</span>
+    <span class="lick-bar"><span class="f" style="--w:${(100 * p.lickScore / maxS).toFixed(1)}%"></span></span>
+    <span class="lv" data-n="${p.lickScore.toFixed(1)}">0</span>`;
+  lickEl.appendChild(r);
+});
+const topLick = lickTop[0];
+detailEl.innerHTML = [
+  ['自称舔狗最多', `${[...DATA.people].sort((a,b)=>b.selfLick-a.selfLick)[0].name} · ${[...DATA.people].sort((a,b)=>b.selfLick-a.selfLick)[0].selfLick} 次`],
+  ['骂别人舔最多', `${[...DATA.people].sort((a,b)=>b.lickOther-a.lickOther)[0].name} · ${[...DATA.people].sort((a,b)=>b.lickOther-a.lickOther)[0].lickOther} 次`],
+  ['深夜发言占比最高', `${[...DATA.people].filter(p=>p.total>=400).sort((a,b)=>b.nightPct-a.nightPct)[0].name} · ${[...DATA.people].filter(p=>p.total>=400).sort((a,b)=>b.nightPct-a.nightPct)[0].nightPct}%`],
+  ['@ 单一对象最频繁', `${[...DATA.people].filter(p=>p.at.length).sort((a,b)=>(b.at[0]?.count||0)-(a.at[0]?.count||0))[0].name} → ${[...DATA.people].filter(p=>p.at.length).sort((a,b)=>(b.at[0]?.count||0)-(a.at[0]?.count||0))[0].at[0].target} · ${[...DATA.people].filter(p=>p.at.length).sort((a,b)=>(b.at[0]?.count||0)-(a.at[0]?.count||0))[0].at[0].count} 次`],
+].map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+
+const honestEl = document.getElementById('honest');
+const honestDetailEl = document.getElementById('honestDetail');
+const hTop = (DATA.honest || []).slice(0, 10);
+const maxH = (hTop[0]?.score || 1);
+hTop.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'lick-row honest';
+  r.innerHTML = `<span class="who">${p.name}</span>
+    <span class="lick-bar"><span class="f" style="--w:${(100 * p.score / maxH).toFixed(1)}%"></span></span>
+    <span class="lv" data-n="${p.score.toFixed(1)}">0</span>`;
+  honestEl.appendChild(r);
+});
+const by = k => [...(DATA.honest || [])].sort((a, b) => b[k] - a[k]);
+if (DATA.honest?.length) {
+  honestDetailEl.innerHTML = [
+    ['最老实', `${hTop[0].name} · ${hTop[0].score.toFixed(1)} 分`],
+    ['脏话密度最高', `${by('dirty')[0].name} · ${by('dirty')[0].dirty}%`],
+    ['抽象梗最多', `${by('abst')[0].name} · ${by('abst')[0].abst}%`],
+    ['最不爱说客气话', `${[...DATA.honest].sort((a,b)=>a.honest-b.honest)[0].name}`],
+  ].map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+}
+
+const repressEl = document.getElementById('repress');
+const repressDetailEl = document.getElementById('repressDetail');
+const rTop = (DATA.repress || []).slice(0, 10);
+const maxR = (rTop[0]?.score || 1);
+rTop.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'lick-row repress';
+  r.innerHTML = `<span class="who">${p.name}</span>
+    <span class="lick-bar"><span class="f" style="--w:${(100 * p.score / maxR).toFixed(1)}%"></span></span>
+    <span class="lv" data-n="${p.score.toFixed(1)}">0</span>`;
+  repressEl.appendChild(r);
+});
+if (DATA.repress?.length) {
+  const rs = DATA.repress;
+  const topR = k => [...rs].sort((a, b) => b[k] - a[k])[0];
+  repressDetailEl.innerHTML = [
+    ['最压抑', `${rTop[0].name} · ${rTop[0].score.toFixed(1)} 分`],
+    ['含「女」占比最高', `${topR('womanPct').name} · ${topR('womanPct').womanPct}%`],
+    ['最晚睡', `${topR('nightPct').name} · ${topR('nightPct').nightPct}%`],
+    ['美色相关最高', `${topR('lookPct').name} · ${topR('lookPct').lookPct}%`],
+  ].map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+}
+
+const pureEl = document.getElementById('pure');
+const pureDetailEl = document.getElementById('pureDetail');
+const pTop = (DATA.pure || []).slice(0, 10);
+const maxP = (pTop[0]?.score || 1);
+pTop.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'lick-row pure';
+  r.innerHTML = `<span class="who">${p.name}</span>
+    <span class="lick-bar"><span class="f" style="--w:${(100 * p.score / maxP).toFixed(1)}%"></span></span>
+    <span class="lv" data-n="${p.score.toFixed(1)}">0</span>`;
+  pureEl.appendChild(r);
+});
+if (DATA.pure?.length) {
+  const ps = DATA.pure;
+  const tP = k => [...ps].sort((a, b) => b[k] - a[k])[0];
+  pureDetailEl.innerHTML = [
+    ['最纯爱与', `${pTop[0].name} · ${pTop[0].score.toFixed(1)} 分`],
+    ['说「纯爱」最多', `${tP('pure').name} · ${tP('pure').pure} 次`],
+    ['说爱/表白最多', `${tP('love').name} · ${tP('love').love} 次`],
+    ['老婆/婚恋最多', `${tP('fam').name} · ${tP('fam').fam} 次`],
+  ].map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+}
+
+const rudeEl = document.getElementById('rude');
+const rudeDetailEl = document.getElementById('rudeDetail');
+const uTop = (DATA.rude || []).slice(0, 10);
+const maxU = (uTop[0]?.score || 1);
+uTop.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'lick-row rude';
+  r.innerHTML = `<span class="who">${p.name}</span>
+    <span class="lick-bar"><span class="f" style="--w:${(100 * p.score / maxU).toFixed(1)}%"></span></span>
+    <span class="lv" data-n="${p.score.toFixed(1)}">0</span>`;
+  rudeEl.appendChild(r);
+});
+if (DATA.rude?.length) {
+  const us = DATA.rude;
+  const tU = k => [...us].sort((a, b) => b[k] - a[k])[0];
+  rudeDetailEl.innerHTML = [
+    ['最没素质', `${uTop[0].name} · ${uTop[0].score.toFixed(1)} 分`],
+    ['脏话密度最高', `${tU('dirty').name} · ${tU('dirty').dirty}%`],
+    ['感叹号最多', `${tU('bang').name} · ${tU('bang').bang}/百条`],
+    ['攻击词最多', `${tU('attack').name} · ${tU('attack').attack}%`],
+  ].map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+}
+
+const breakdownEl = document.getElementById('breakdown');
+const breakdownDetailEl = document.getElementById('breakdownDetail');
+const bTop = (DATA.breakdown || []).slice(0, 10);
+const maxB = (bTop[0]?.score || 1);
+bTop.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'lick-row break';
+  r.innerHTML = `<span class="who">${p.name}</span>
+    <span class="lick-bar"><span class="f" style="--w:${(100 * p.score / maxB).toFixed(1)}%"></span></span>
+    <span class="lv" data-n="${p.score.toFixed(1)}">0</span>`;
+  breakdownEl.appendChild(r);
+});
+if (DATA.breakdown?.length) {
+  const bs = DATA.breakdown;
+  const tB = k => [...bs].sort((a, b) => b[k] - a[k])[0];
+  breakdownDetailEl.innerHTML = [
+    ['最容易破防', `${bTop[0].name} · ${bTop[0].score.toFixed(1)} 分`],
+    ['「破防」说得最多', `${tB('po').name} · ${tB('po').po} 次`],
+    ['情绪词密度最高', `${tB('emoPct').name} · ${tB('emoPct').emoPct}%`],
+    ['撤回最多', `${tB('rev').name} · ${tB('rev').rev} 次`],
+  ].map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+}
+
+const qEl = document.getElementById('quotes');
+QUOTES.forEach(([who, text]) => {
+  const el = document.createElement('div');
+  el.className = 'q';
+  el.innerHTML = `<p>「${text}」</p><cite>— ${who}</cite>`;
+  qEl.appendChild(el);
+});
+
+function countUp(el){
+  const raw = el.dataset.n || '0';
+  const target = parseFloat(raw);
+  if (!isFinite(target)) return;
+  const dec = raw.includes('.') ? raw.split('.')[1].length : 0;
+  const t0 = performance.now(), dur = 900;
+  (function tick(t){
+    const p = Math.min(1, (t - t0) / dur);
+    el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+    if (p < 1) requestAnimationFrame(tick);
+  })(performance.now());
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(countUp);
+    io.unobserve(e.target);
+  });
+}, {threshold: .15});
+document.querySelectorAll('.row, .chip, .lick-row, .q, .mcol').forEach(el => io.observe(el));
+// 点击榜单项/卡片 -> 小彩带
+document.addEventListener('click', e => {
+  const hit = e.target.closest('.row,.lick-row,.card,.q');
+  if (!hit) return;
+  const r = hit.getBoundingClientRect();
+  const cx = r.left + Math.min(r.width, 300) / 2 + 40, cy = r.top + r.height / 2;
+  const emo = ['🔥','💀','👑','🤡','✨','💅','😭','🐕'];
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = emo[Math.floor(Math.random() * emo.length)];
+    s.style.left = cx + 'px'; s.style.top = cy + 'px';
+    s.style.setProperty('--dx', (Math.random() * 120 - 60).toFixed(0) + 'px');
+    s.style.setProperty('--dy', (-40 - Math.random() * 70).toFixed(0) + 'px');
+    s.style.setProperty('--rot', (Math.random() * 120 - 60).toFixed(0) + 'deg');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+});
+</script>
+</body>
+</html>
